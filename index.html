@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LYO - Dashboard de Análisis Estratégico</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.0.0"></script>
+    <style>
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        .active-tab { border-bottom: 4px solid #4F46E5; color: #4F46E5; }
+        table { font-size: 0.85rem; }
+    </style>
+</head>
+<body class="bg-slate-50 font-sans">
+
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <span class="text-xl font-bold text-indigo-600">📊 Reporte Operativo LYO</span>
+                <div class="flex space-x-2">
+                    <button onclick="showTab('ejercicio1')" class="tab-btn px-4 py-2 font-semibold active-tab" id="btn-ejercicio1">E1: Productos</button>
+                    <button onclick="showTab('ejercicio2')" class="tab-btn px-4 py-2 font-semibold text-gray-500" id="btn-ejercicio2">E2: Equipo</button>
+                    <button onclick="showTab('ejercicio3')" class="tab-btn px-4 py-2 font-semibold text-gray-500" id="btn-ejercicio3">E3: Ventas Diarias</button>
+                    <button onclick="showTab('conclusion')" class="tab-btn px-4 py-2 font-semibold text-gray-500" id="btn-conclusion">Resumen</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto p-6 space-y-8">
+        
+        <div id="ejercicio1" class="tab-content active space-y-6">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-200">
+                    <h3 class="text-lg font-bold mb-4 text-gray-700">Mix de Ventas (Participación %)</h3>
+                    <div class="h-64 flex justify-center">
+                        <canvas id="chartMixE1"></canvas>
+                    </div>
+                </div>
+                <div class="bg-indigo-50 p-6 rounded-2xl border border-indigo-100 flex flex-col justify-center">
+                    <h3 class="text-indigo-900 font-bold mb-4">Análisis de Temporalidad y Mix</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-3">
+                            <span class="bg-indigo-600 text-white px-3 py-1 rounded-full text-xs font-bold uppercase">El Qué</span>
+                            <p class="text-sm">Dominio del Mango con Chile (31.7%) y Mango Natural (27.1%).</p>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="bg-indigo-600 text-white px-3 py-1 rounded-full text-xs font-bold uppercase">El Cuándo</span>
+                            <p class="text-sm">Pico máximo en Julio (~$13,450 totales) impulsado por el verano.</p>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="bg-indigo-600 text-white px-3 py-1 rounded-full text-xs font-bold uppercase">El Mix</span>
+                            <p class="text-sm">Concentración del 60% en productos liofilizados derivados del mango.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-200 overflow-x-auto">
+                <h3 class="font-bold mb-4">Tabla de Ventas Anuales LYO</h3>
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-slate-100 text-slate-700">
+                            <th class="p-2 border">Producto</th>
+                            <th class="p-2 border">Ene-Mar</th>
+                            <th class="p-2 border">Abr-Jun</th>
+                            <th class="p-2 border">Jul-Sep</th>
+                            <th class="p-2 border">Oct-Dic</th>
+                            <th class="p-2 border bg-indigo-100 italic">Total Anual</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td class="p-2 border font-semibold">Mango con Chile</td><td class="p-2 border">$5,200</td><td class="p-2 border">$9,800</td><td class="p-2 border">$12,200</td><td class="p-2 border">$5,700</td><td class="p-2 border font-bold bg-indigo-50 text-indigo-700">$32,900</td></tr>
+                        <tr><td class="p-2 border font-semibold">Mango Natural</td><td class="p-2 border">$4,350</td><td class="p-2 border">$8,400</td><td class="p-2 border">$10,500</td><td class="p-2 border">$4,900</td><td class="p-2 border font-bold bg-indigo-50 text-indigo-700">$28,150</td></tr>
+                        <tr><td class="p-2 border font-semibold">Piña Natural</td><td class="p-2 border">$3,050</td><td class="p-2 border">$5,500</td><td class="p-2 border">$6,400</td><td class="p-2 border">$3,150</td><td class="p-2 border font-bold bg-indigo-50 text-indigo-700">$18,100</td></tr>
+                        <tr><td class="p-2 border font-semibold">Otros (Fresa/Manz)</td><td class="p-2 border">$5,500</td><td class="p-2 border">$5,400</td><td class="p-2 border">$5,300</td><td class="p-2 border">$8,400</td><td class="p-2 border font-bold bg-indigo-50 text-indigo-700">$24,600</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-white p-6 rounded-2xl border-l-8 border-green-500 shadow-sm">
+                    <h4 class="font-bold text-green-800 mb-2">Hallazgos Positivos</h4>
+                    <ul class="text-sm space-y-1 list-disc ml-4 text-green-700">
+                        <li>El producto estrella es el mango con chile.</li>
+                        <li>Crecimiento sostenido durante verano.</li>
+                        <li>El mango presenta demanda inelástica (ventas altas todo el año).</li>
+                    </ul>
+                </div>
+                <div class="bg-indigo-900 text-white p-6 rounded-2xl shadow-md">
+                    <h4 class="font-bold mb-2">Estrategias E1</h4>
+                    <ul class="text-sm space-y-2">
+                        <li><b>Degustación:</b> Incentivar compra del producto líder en PDV.</li>
+                        <li><b>Bundling:</b> Paquetes de Mango + Fresa/Manzana para rotar stock lento.</li>
+                        <li><b>Marketing Estacional:</b> Publicidad enfocada en snacks saludables para verano.</li>
+                        <li><b>Edición Limitada:</b> Campaña en últimos meses para frenar caída de ventas.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div id="ejercicio2" class="tab-content space-y-6">
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-200">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-lg font-bold">Desempeño del Equipo de Ventas</h3>
+                    <div class="flex gap-4 text-xs font-bold text-slate-500">
+                        <span>El Qué: Cumplimiento de metas</span>
+                        <span>El Cuándo: Cierre mensual</span>
+                        <span>El Mix: Vendedores vs Meta</span>
+                    </div>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-center border">
+                        <tr class="bg-slate-100 font-bold">
+                            <td class="p-2 border">Vendedor</td>
+                            <td class="p-2 border">Meta</td>
+                            <td class="p-2 border">Venta Real</td>
+                            <td class="p-2 border">Brecha</td>
+                            <td class="p-2 border">Estatus</td>
+                        </tr>
+                        <tr><td class="p-2 border font-bold text-left">María</td><td class="p-2 border">$12,000</td><td class="p-2 border text-green-600 font-bold">$13,000</td><td class="p-2 border text-green-600">+$1,000</td><td class="p-2 border bg-green-100 font-bold">CUMPLIÓ</td></tr>
+                        <tr><td class="p-2 border font-bold text-left">Roberto</td><td class="p-2 border">$12,000</td><td class="p-2 border text-green-600 font-bold">$12,100</td><td class="p-2 border text-green-600">+$100</td><td class="p-2 border bg-green-100 font-bold">CUMPLIÓ</td></tr>
+                        <tr><td class="p-2 border font-bold text-left">Juan</td><td class="p-2 border">$12,000</td><td class="p-2 border text-red-600">$11,800</td><td class="p-2 border text-red-600">-$200</td><td class="p-2 border bg-red-100 font-bold">NO CUMPLIÓ</td></tr>
+                        <tr><td class="p-2 border font-bold text-left">Frida</td><td class="p-2 border">$12,000</td><td class="p-2 border text-red-600">$11,000</td><td class="p-2 border text-red-600">-$1,000</td><td class="p-2 border bg-red-100 font-bold">NO CUMPLIÓ</td></tr>
+                        <tr><td class="p-2 border font-bold text-left">Román</td><td class="p-2 border">$12,000</td><td class="p-2 border text-red-600 font-bold">$10,980</td><td class="p-2 border text-red-600">-$1,020</td><td class="p-2 border bg-red-100 font-bold">NO CUMPLIÓ</td></tr>
+                        <tr class="bg-indigo-50 font-black"><td class="p-2 border text-left italic" colspan="2">PROMEDIO EQUIPO</td><td class="p-2 border italic">$11,776</td><td class="p-2 border italic text-red-600" colspan="2">POR DEBAJO DE META</td></tr>
+                    </table>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-red-50 p-6 rounded-2xl border-l-8 border-red-500 shadow-sm">
+                    <h4 class="font-bold text-red-800 mb-2">Hallazgos Negativos</h4>
+                    <ul class="text-sm space-y-1 list-disc ml-4 text-red-700">
+                        <li>3 de 5 vendedores no alcanzaron la meta.</li>
+                        <li>El promedio general está por debajo del objetivo.</li>
+                        <li>Dependencia del equipo hacia el rendimiento de María.</li>
+                    </ul>
+                </div>
+                <div class="bg-indigo-900 text-white p-6 rounded-2xl shadow-md">
+                    <h4 class="font-bold mb-2">Estrategias E2</h4>
+                    <ul class="text-sm space-y-2">
+                        <li><b>Motivación:</b> Bonos para "Vendedor Estrella" al superar meta.</li>
+                        <li><b>Venta Cruzada:</b> Capacitación para elevar el ticket promedio.</li>
+                        <li><b>Mentoría:</b> Parejas de trabajo entre María y los de bajo rendimiento.</li>
+                        <li><b>Dashboards:</b> Visualización en tiempo real para automotivación diaria.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div id="ejercicio3" class="tab-content space-y-6">
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-200">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-lg font-bold">Flujo Operativo Mensual</h3>
+                    <div class="flex gap-4 text-xs font-bold text-indigo-500">
+                        <span>Qué: Ingresos diarios</span>
+                        <span>Cuándo: 19/02 al 05/03</span>
+                        <span>Mix: Semanal vs Fin de semana</span>
+                    </div>
+                </div>
+                <canvas id="chartE3Ingresos" height="100"></canvas>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-200">
+                    <h4 class="font-bold text-indigo-700 mb-2 uppercase tracking-wide">Hallazgos Operativos</h4>
+                    <ul class="space-y-2">
+                        <li><b>Fin de Semana:</b> Mejores días de venta ($3,500 - $3,900).</li>
+                        <li><b>Entre semana:</b> Ingresos bajos, especialmente los Lunes (~$1,100).</li>
+                        <li><b>Pico Atípico:</b> Martes 03/03 con $5,500 (posible promo/evento).</li>
+                    </ul>
+                </div>
+                <div class="bg-indigo-900 text-white p-6 rounded-2xl shadow-md">
+                    <h4 class="font-bold mb-2 uppercase tracking-wide">Estrategias E3</h4>
+                    <ul class="space-y-2">
+                        <li><b>Publicidad:</b> Campañas enfocadas en días de bajo flujo (Lunes/Martes).</li>
+                        <li><b>Promociones:</b> Descuentos especiales los Lunes para incentivar demanda.</li>
+                        <li><b>Optimización:</b> Aumentar inventario y personal los fines de semana.</li>
+                        <li><b>Eventos:</b> Dinámicas en tienda para generar tráfico constante.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div id="conclusion" class="tab-content">
+            <div class="bg-white p-10 rounded-2xl shadow-xl border-t-8 border-indigo-600 text-center space-y-6">
+                <h2 class="text-3xl font-bold text-slate-800 italic">"Resultados LYO 2026"</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="p-4 bg-slate-50 rounded-xl">
+                        <p class="text-xs uppercase text-slate-500 font-bold">Ventas Totales</p>
+                        <p class="text-2xl font-black text-indigo-600">$103,750</p>
+                    </div>
+                    <div class="p-4 bg-slate-50 rounded-xl">
+                        <p class="text-xs uppercase text-slate-500 font-bold">Producto Líder</p>
+                        <p class="text-2xl font-black text-orange-600">Mango Chile</p>
+                    </div>
+                    <div class="p-4 bg-slate-50 rounded-xl">
+                        <p class="text-xs uppercase text-slate-500 font-bold">Mejor Vendedor</p>
+                        <p class="text-2xl font-black text-green-600">María</p>
+                    </div>
+                </div>
+                <p class="text-slate-600 max-w-2xl mx-auto italic">
+                    La empresa muestra una fuerte dependencia estacional y de producto. El éxito futuro radica en nivelar el desempeño del equipo y diversificar la demanda hacia los sabores de baja rotación.
+                </p>
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        function showTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active-tab', 'text-indigo-600'));
+            document.getElementById(tabId).classList.add('active');
+            document.getElementById('btn-' + tabId).classList.add('active-tab');
+        }
+
+        // Gráfica E1 Mix con Porcentajes
+        new Chart(document.getElementById('chartMixE1'), {
+            type: 'doughnut',
+            plugins: [ChartDataLabels],
+            data: {
+                labels: ['Mango Chile', 'Mango Nat', 'Piña Nat', 'Fresa Nat', 'Manzana Nat'],
+                datasets: [{
+                    data: [31.7, 27.1, 17.4, 12.1, 11.6],
+                    backgroundColor: ['#f59e0b', '#fbbf24', '#3b82f6', '#ef4444', '#10b981'],
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                plugins: {
+                    datalabels: {
+                        color: '#fff',
+                        font: { weight: 'bold' },
+                        formatter: (val) => val + '%'
+                    }
+                }
+            }
+        });
+
+        // Gráfica E3 Ingresos Semanales
+        new Chart(document.getElementById('chartE3Ingresos'), {
+            type: 'bar',
+            data: {
+                labels: ['Jue19','Vie20','Sáb21','Dom22','Lun23','Mar24','Mié25','Jue26','Vie27','Sáb28','Dom01','Lun02','Mar03','Mié04','Jue05'],
+                datasets: [{
+                    label: 'Ingresos Diarios',
+                    data: [1400,2800,3500,3800,1150,1200,1350,1300,2900,3600,3900,1100,5500,1250,1450],
+                    backgroundColor: (ctx) => ctx.raw > 5000 ? '#4F46E5' : '#cbd5e1',
+                    borderRadius: 4
+                }]
+            }
+        });
+    </script>
+</body>
+</html>
